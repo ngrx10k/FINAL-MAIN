@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LooksMax AI - Analysis Demo</title>
+    <link rel="stylesheet" href="looksmax.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-theme">
+    <div class="app-container">
+        <header>
+            <div class="back-btn"><a href="index.html"><i class="fas fa-arrow-left"></i></a></div>
+            <h1>LooksMax AI</h1>
+            <div class="info-icon"><i class="fas fa-info-circle"></i></div>
+        </header>
+
+        <main>
+            <div id="upload-container" class="upload-section">
+                <div class="upload-box" id="drop-zone">
+                    <i class="fas fa-cloud-upload-alt"></i>
+                    <h2>Scan Your Face</h2>
+                    <p>Upload a selfie to get your AI analysis</p>
+                    <input type="file" id="file-input" hidden accept="image/*">
+                    <button class="btn-primary" id="upload-btn">Select Photo</button>
+                </div>
+            </div>
+
+            <div id="scan-container" class="scan-section hidden">
+                <div class="image-preview-wrapper">
+                    <img id="image-preview" src="" alt="Preview">
+                    <div id="scan-overlay" class="scan-overlay">
+                        <div class="scanning-line"></div>
+                        <div class="face-points"></div>
+                    </div>
+                </div>
+                <div class="analysis-status">
+                    <h3>Analyzing Features...</h3>
+                    <div class="progress-bar-container">
+                        <div id="progress-bar" class="progress-bar"></div>
+                    </div>
+                    <p id="status-text">Detecting facial landmarks...</p>
+                </div>
+            </div>
+
+            <div id="results-container" class="results-section hidden">
+                <div class="overall-score">
+                    <div class="score-circle">
+                        <span id="total-score">--</span>
+                        <label>Overall Score</label>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <label>Symmetry</label>
+                        <div class="stat-value" id="symmetry-score">--%</div>
+                    </div>
+                    <div class="stat-card">
+                        <label>Jawline</label>
+                        <div class="stat-value" id="jawline-score">--%</div>
+                    </div>
+                    <div class="stat-card">
+                        <label>Skin</label>
+                        <div class="stat-value" id="skin-score">--%</div>
+                    </div>
+                    <div class="stat-card">
+                        <label>Eyes</label>
+                        <div class="stat-value" id="eyes-score">--%</div>
+                    </div>
+                </div>
+
+                <div class="advice-section">
+                    <h3>Personalized Advice</h3>
+                    <ul id="advice-list">
+                        <!-- Advice items will be injected here -->
+                    </ul>
+                </div>
+
+                <button class="btn-primary" id="reset-btn">New Scan</button>
+            </div>
+        </main>
+    </div>
+    <script src="looksmax.js"></script>
+</body>
+</html>
